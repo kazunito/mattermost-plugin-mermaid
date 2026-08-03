@@ -2,6 +2,11 @@
 
 Renders fenced `mermaid` code blocks as diagrams in Mattermost posts. The plugin is self-contained and does not send diagram source to an external service or CDN.
 
+> [!IMPORTANT]
+> **Mattermost mobile apps are not supported.** Mermaid diagrams are rendered only in the Web and Desktop clients because Mattermost mobile apps do not load Web App plugins.
+>
+> **Mattermostモバイルアプリは非対応です。** モバイルアプリはWeb Appプラグインを読み込まないため、Mermaid図を表示できません。Web版またはDesktop版を使用してください。
+
 ## Requirements
 
 - Mattermost Server 11.8 or later
@@ -69,7 +74,7 @@ If nginx rejects browser uploads with HTTP 413, use `mmctl --local` or raise the
 - Removing all Mermaid fences from an edited post restores its regular post type.
 - Posts owned by another custom post type are not modified.
 - Posts created before plugin installation must be edited before they receive the custom post type.
-- Mobile clients show the stored post but do not run this web renderer.
+- Mattermost mobile apps do not render Mermaid diagrams. This is a limitation of Mattermost's mobile plugin support, not a diagram syntax error.
 
 ## Development
 
