@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Mermaid diagram</title>
+  <rect width="128" height="128" rx="24" fill="#1c58d9"/>
+  <rect x="15" y="19" width="34" height="25" rx="6" fill="#fff"/>
+  <rect x="79" y="19" width="34" height="25" rx="6" fill="#fff"/>
+  <rect x="47" y="84" width="34" height="25" rx="6" fill="#fff"/>
+  <path d="M32 44v15c0 7 5 12 12 12h20M96 44v15c0 7-5 12-12 12H64v13" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

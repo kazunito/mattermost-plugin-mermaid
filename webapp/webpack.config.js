@@ -1,13 +1,16 @@
 const exec = require('child_process').exec;
 
 const path = require('path');
+const webpack = require('webpack');
 
 const PLUGIN_ID = require('../plugin.json').id;
 
 const NPM_TARGET = process.env.npm_lifecycle_event; //eslint-disable-line no-process-env
 const isDev = NPM_TARGET === 'debug' || NPM_TARGET === 'debug:watch';
 
-const plugins = [];
+const plugins = [
+    new webpack.optimize.LimitChunkCountPlugin({maxChunks: 1}),
+];
 if (NPM_TARGET === 'build:watch' || NPM_TARGET === 'debug:watch') {
     plugins.push({
         apply: (compiler) => {
@@ -83,9 +86,10 @@ const config = {
         'react-router-dom': 'ReactRouterDom',
     },
     output: {
+        clean: true,
         devtoolNamespace: PLUGIN_ID,
         path: path.join(__dirname, '/dist'),
-        publicPath: '/',
+        publicPath: `/plugins/${PLUGIN_ID}/`,
         filename: 'main.js',
     },
     mode: (isDev) ? 'eval-source-map' : 'production',

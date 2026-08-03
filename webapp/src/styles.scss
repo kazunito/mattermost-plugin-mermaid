@@ -1,0 +1,61 @@
+.mm-mermaid-post {
+    display: flow-root;
+}
+
+.mm-mermaid {
+    overflow: hidden;
+    margin: 8px 0;
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: 4px;
+    background: #fff;
+    color: #1f2328;
+}
+
+.mm-mermaid__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(31, 35, 40, 0.12);
+    background: #f6f8fa;
+}
+
+.mm-mermaid__toggle {
+    padding: 2px 6px;
+    border: 0;
+    background: transparent;
+    color: #0969da;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.mm-mermaid__canvas {
+    overflow: auto;
+    padding: 16px;
+    text-align: center;
+}
+
+.mm-mermaid__canvas svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.mm-mermaid__loading,
+.mm-mermaid__error {
+    padding: 16px;
+}
+
+.mm-mermaid__error {
+    color: #d1242f;
+    white-space: pre-wrap;
+}
+
+.mm-mermaid__source {
+    overflow: auto;
+    margin: 0;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(31, 35, 40, 0.12);
+    background: #f6f8fa;
+    color: #1f2328;
+    white-space: pre;
+}

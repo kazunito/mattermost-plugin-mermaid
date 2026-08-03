@@ -1,89 +1,48 @@
 package main
 
 import (
-	"net/http"
-	"sync"
-	"time"
+	"regexp"
 
-	"github.com/gorilla/mux"
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin"
-	"github.com/mattermost/mattermost/server/public/pluginapi"
-	"github.com/mattermost/mattermost/server/public/pluginapi/cluster"
-	"github.com/pkg/errors"
-
-	"github.com/mattermost/mattermost-plugin-starter-template/server/command"
-	"github.com/mattermost/mattermost-plugin-starter-template/server/store/kvstore"
 )
 
-// Plugin implements the interface expected by the Mattermost server to communicate between the server and plugin processes.
-type Plugin struct {
-	plugin.MattermostPlugin
+const mermaidPostType = "custom_mermaid"
 
-	// kvstore is the client used to read/write KV records for this plugin.
-	kvstore kvstore.KVStore
+var mermaidBlockPattern = regexp.MustCompile("(?ims)^```[\\t ]*mermaid[\\t ]*\\r?$.*?^```[\\t ]*\\r?$")
 
-	// client is the Mattermost server API client.
-	client *pluginapi.Client
+// Plugin marks regular posts containing Mermaid blocks with a custom post type.
+type Plugin struct{ plugin.MattermostPlugin }
 
-	// commandClient is the client used to register and execute slash commands.
-	commandClient command.Command
-
-	// router is the HTTP router for handling API requests.
-	router *mux.Router
-
-	backgroundJob *cluster.Job
-
-	// configurationLock synchronizes access to the configuration.
-	configurationLock sync.RWMutex
-
-	// configuration is the active plugin configuration. Consult getConfiguration and
-	// setConfiguration for usage.
-	configuration *configuration
+func hasMermaidBlock(message string) bool {
+	return mermaidBlockPattern.MatchString(message)
 }
 
-// OnActivate is invoked when the plugin is activated. If an error is returned, the plugin will be deactivated.
-func (p *Plugin) OnActivate() error {
-	p.client = pluginapi.NewClient(p.API, p.Driver)
+func updatePostType(post *model.Post) *model.Post {
+	hasDiagram := hasMermaidBlock(post.Message)
 
-	p.kvstore = kvstore.NewKVStore(p.client)
-
-	p.commandClient = command.NewCommandHandler(p.client)
-
-	p.router = p.initRouter()
-
-	job, err := cluster.Schedule(
-		p.API,
-		"BackgroundJob",
-		cluster.MakeWaitForRoundedInterval(1*time.Hour),
-		p.runJob,
-	)
-	if err != nil {
-		return errors.Wrap(err, "failed to schedule background job")
-	}
-
-	p.backgroundJob = job
-
-	return nil
-}
-
-// OnDeactivate is invoked when the plugin is deactivated.
-func (p *Plugin) OnDeactivate() error {
-	if p.backgroundJob != nil {
-		if err := p.backgroundJob.Close(); err != nil {
-			p.API.LogError("Failed to close background job", "err", err)
+	if hasDiagram && (post.Type == "" || post.Type == mermaidPostType) {
+		if post.Type == mermaidPostType {
+			return nil
 		}
+		updated := post.Clone()
+		updated.Type = mermaidPostType
+		return updated
 	}
+
+	if !hasDiagram && post.Type == mermaidPostType {
+		updated := post.Clone()
+		updated.Type = ""
+		return updated
+	}
+
 	return nil
 }
 
-// This will execute the commands that were registered in the NewCommandHandler function.
-func (p *Plugin) ExecuteCommand(c *plugin.Context, args *model.CommandArgs) (*model.CommandResponse, *model.AppError) {
-	response, err := p.commandClient.Handle(args)
-	if err != nil {
-		return nil, model.NewAppError("ExecuteCommand", "plugin.command.execute_command.app_error", nil, err.Error(), http.StatusInternalServerError)
-	}
-	return response, nil
+func (p *Plugin) MessageWillBePosted(_ *plugin.Context, post *model.Post) (*model.Post, string) {
+	return updatePostType(post), ""
 }
 
-// See https://developers.mattermost.com/extend/plugins/server/reference/
+func (p *Plugin) MessageWillBeUpdated(_ *plugin.Context, newPost, _ *model.Post) (*model.Post, string) {
+	return updatePostType(newPost), ""
+}
