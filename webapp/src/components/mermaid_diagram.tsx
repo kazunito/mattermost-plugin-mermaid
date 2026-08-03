@@ -1,20 +1,25 @@
 import mermaid from 'mermaid';
 import React, {useEffect, useState} from 'react';
 
+import {sanitizeMermaidSVG} from '../security/sanitize_svg';
+
 type Props = {
     id: string;
     source: string;
 };
 
-mermaid.initialize({
+export const mermaidConfig = {
     startOnLoad: false,
-    securityLevel: 'strict',
-    secure: ['secure', 'securityLevel', 'startOnLoad', 'maxTextSize', 'maxEdges'],
+    securityLevel: 'strict' as const,
+    htmlLabels: false,
+    secure: ['secure', 'securityLevel', 'htmlLabels', 'startOnLoad', 'maxTextSize', 'maxEdges'],
     maxTextSize: 20000,
     maxEdges: 300,
     suppressErrorRendering: true,
-    theme: 'neutral',
-});
+    theme: 'neutral' as const,
+};
+
+mermaid.initialize(mermaidConfig);
 
 export default function MermaidDiagram({id, source}: Props) {
     const [svg, setSvg] = useState('');
@@ -29,7 +34,7 @@ export default function MermaidDiagram({id, source}: Props) {
         mermaid.render(id, source).
             then(({svg: rendered}) => {
                 if (active) {
-                    setSvg(rendered);
+                    setSvg(sanitizeMermaidSVG(rendered));
                 }
             }).
             catch((reason: unknown) => {

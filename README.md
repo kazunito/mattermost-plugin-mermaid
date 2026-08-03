@@ -36,9 +36,13 @@ Normal Markdown and multiple Mermaid blocks may be mixed in one post. Each diagr
 - Mermaid is bundled in the plugin; no CDN is used.
 - Rendering uses `securityLevel: strict`.
 - HTML labels and click callbacks remain disabled by strict mode.
+- Labels are rendered as native SVG text instead of `foreignObject` HTML.
+- Generated SVG is sanitized again before insertion into Mattermost.
+- Scripts, event handlers, `foreignObject`, and external SVG/CSS URL references are removed.
 - Diagram input is limited to 20,000 characters and 300 edges.
 - Mermaid security settings are marked secure so post directives cannot lower them.
 - The server does not render or execute diagram content.
+- CI rejects high-severity vulnerabilities in production dependencies.
 
 Only install plugin bundles built from a source you trust. Mattermost plugins are not sandboxed.
 
