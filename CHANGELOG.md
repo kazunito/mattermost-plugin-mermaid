@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- Fix post edits being rejected when the Mermaid post type does not need to change.
+- Add regression coverage for regular, Mermaid, and other custom post edits.
+
 ## 0.1.3
 
 - Render labels as native SVG text so security sanitization does not remove them.

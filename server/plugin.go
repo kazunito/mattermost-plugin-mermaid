@@ -44,5 +44,10 @@ func (p *Plugin) MessageWillBePosted(_ *plugin.Context, post *model.Post) (*mode
 }
 
 func (p *Plugin) MessageWillBeUpdated(_ *plugin.Context, newPost, _ *model.Post) (*model.Post, string) {
-	return updatePostType(newPost), ""
+	if updated := updatePostType(newPost); updated != nil {
+		return updated, ""
+	}
+
+	// Unlike MessageWillBePosted, returning nil from this hook rejects the edit.
+	return newPost, ""
 }
