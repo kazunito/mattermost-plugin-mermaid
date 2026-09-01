@@ -1,1 +1,8 @@
-{}
+{
+  "com.kazunito.mermaid.diagram.hide_source": "Hide source",
+  "com.kazunito.mermaid.diagram.rendering": "Rendering diagram…",
+  "com.kazunito.mermaid.diagram.show_source": "Show source",
+  "com.kazunito.mermaid.diagram.syntax_error": "Mermaid syntax error",
+  "com.kazunito.mermaid.post.collapse": "Collapse",
+  "com.kazunito.mermaid.post.show_more": "Show more"
+}

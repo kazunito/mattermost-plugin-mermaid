@@ -2,6 +2,53 @@
     display: flow-root;
 }
 
+.mm-mermaid-post__viewport {
+    position: relative;
+}
+
+.mm-mermaid-post__viewport--collapsed {
+    overflow: hidden;
+}
+
+.mm-mermaid-post__expand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 4px;
+}
+
+.mm-mermaid-post__expand-row::before,
+.mm-mermaid-post__expand-row::after {
+    height: 1px;
+    flex: 1;
+    background: rgba(var(--center-channel-color-rgb), 0.16);
+    content: '';
+}
+
+.mm-mermaid-post__expand {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: 4px;
+    background: var(--center-channel-bg);
+    color: var(--link-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mm-mermaid-post__expand:hover,
+.mm-mermaid-post__expand:focus-visible {
+    background: rgba(var(--button-bg-rgb), 0.08);
+}
+
+.mm-mermaid-post__expand .icon {
+    margin-right: 2px;
+    font-size: 14px;
+}
+
 .mm-mermaid {
     overflow: hidden;
     margin: 8px 0;

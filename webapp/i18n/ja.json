@@ -1,0 +1,8 @@
+{
+  "com.kazunito.mermaid.diagram.hide_source": "ソースを隠す",
+  "com.kazunito.mermaid.diagram.rendering": "図を描画しています…",
+  "com.kazunito.mermaid.diagram.show_source": "ソースを表示",
+  "com.kazunito.mermaid.diagram.syntax_error": "Mermaid構文エラー",
+  "com.kazunito.mermaid.post.collapse": "折りたたむ",
+  "com.kazunito.mermaid.post.show_more": "さらに表示"
+}

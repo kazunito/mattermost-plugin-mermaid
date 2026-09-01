@@ -9,11 +9,13 @@ import type {GlobalState} from '@mattermost/types/store';
 import type {PluginRegistry} from 'types/mattermost-webapp';
 
 import MermaidPost from './components/mermaid_post';
+import {getTranslations} from './i18n';
 import './styles.scss';
 
 export default class Plugin {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function
     public async initialize(registry: PluginRegistry, store: Store<GlobalState>) {
+        registry.registerTranslations(getTranslations);
         registry.registerPostTypeComponent('custom_mermaid', MermaidPost);
     }
 }

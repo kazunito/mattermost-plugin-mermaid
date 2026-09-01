@@ -81,6 +81,7 @@ const config = {
         'react-dom': 'ReactDOM',
         redux: 'Redux',
         'react-redux': 'ReactRedux',
+        'react-intl': 'ReactIntl',
         'prop-types': 'PropTypes',
         'react-bootstrap': 'ReactBootstrap',
         'react-router-dom': 'ReactRouterDom',

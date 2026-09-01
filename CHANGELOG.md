@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.5
+
+- Collapse tall Mermaid posts and allow users to expand or collapse them.
+- Recalculate overflow after asynchronous Mermaid rendering and post edits.
+- Use a smaller collapsed height in the right-hand sidebar.
+- Follow the Mattermost locale for post and diagram controls, with English and Japanese translations.
+- Match Mattermost's expand control with dividers, chevrons, and theme-aware styling.
+- Keep white diagrams unobscured when posts are collapsed in dark themes.
+
 ## 0.1.4
 
 - Fix post edits being rejected when the Mermaid post type does not need to change.

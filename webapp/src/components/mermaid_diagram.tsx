@@ -1,5 +1,6 @@
 import mermaid from 'mermaid';
 import React, {useEffect, useState} from 'react';
+import {FormattedMessage} from 'react-intl';
 
 import {sanitizeMermaidSVG} from '../security/sanitize_svg';
 
@@ -56,7 +57,17 @@ export default function MermaidDiagram({id, source}: Props) {
                     type='button'
                     onClick={() => setShowSource((current) => !current)}
                 >
-                    {showSource ? 'Hide source' : 'Show source'}
+                    {showSource ? (
+                        <FormattedMessage
+                            defaultMessage='Hide source'
+                            id='com.kazunito.mermaid.diagram.hide_source'
+                        />
+                    ) : (
+                        <FormattedMessage
+                            defaultMessage='Show source'
+                            id='com.kazunito.mermaid.diagram.show_source'
+                        />
+                    )}
                 </button>
             </div>
             {error && (
@@ -64,11 +75,23 @@ export default function MermaidDiagram({id, source}: Props) {
                     className='mm-mermaid__error'
                     role='alert'
                 >
-                    <strong>{'Mermaid syntax error'}</strong>
+                    <strong>
+                        <FormattedMessage
+                            defaultMessage='Mermaid syntax error'
+                            id='com.kazunito.mermaid.diagram.syntax_error'
+                        />
+                    </strong>
                     <div>{error}</div>
                 </div>
             )}
-            {!error && !svg && <div className='mm-mermaid__loading'>{'Rendering diagram…'}</div>}
+            {!error && !svg && (
+                <div className='mm-mermaid__loading'>
+                    <FormattedMessage
+                        defaultMessage='Rendering diagram…'
+                        id='com.kazunito.mermaid.diagram.rendering'
+                    />
+                </div>
+            )}
             {svg && (
                 <div
                     className='mm-mermaid__canvas'
